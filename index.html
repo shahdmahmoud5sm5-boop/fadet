@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عيد ميلاد منون ✨</title>
+<meta name="claude:search" content="صفحة تهنئة عيد ميلاد تفاعلية لمنون على شكل سماء ليلية. كل نجمة تضغط عليها تكشف رسالة، وفي النهاية تورتة وشمعة تتمنى أمنية وتطفيها فتنفجر الألوان. شبيهة بكروت التهنئة التفاعلية.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg1:#0b0720;--bg2:#2a1055;--pink:#ff7eb6;--gold:#ffd86b;--txt:#fff4fb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:'Cairo',Tahoma,Arial,sans-serif;color:var(--txt);background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg1) 70%);overflow:hidden;position:relative}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+#sky{z-index:0}#fx{z-index:20;pointer-events:none}
+.scene{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+.scene.on{display:flex;animation:in 1s both}
+@keyframes in{from{opacity:0;transform:scale(.96)}to{opacity:1}}
+h1{font-size:clamp(34px,9vw,64px);margin:0 0 8px;font-weight:900;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font-size:clamp(16px,4.4vw,22px);line-height:1.8;margin:6px 0;max-width:520px}
+button{font-family:inherit;font-size:18px;font-weight:700;color:#2a1055;background:linear-gradient(90deg,var(--gold),var(--pink));border:0;border-radius:999px;padding:14px 30px;margin-top:22px;cursor:pointer;box-shadow:0 0 30px #ff7eb680;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.06)}}
+.hint{opacity:.75;font-size:15px}
+#map{position:fixed;inset:0;z-index:4}
+#lines{position:absolute;inset:0;width:100%;height:100%}
+#lines line{stroke:var(--gold);stroke-width:1.5;stroke-dasharray:6 6;opacity:.7}
+.star{position:absolute;width:56px;height:56px;margin:-28px;border:0;padding:0;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,var(--gold) 14%,#ffd86b00 70%);font-size:0;animation:tw 2.4s infinite;box-shadow:none}
+.star.done{background:radial-gradient(circle,#fff 0 20%,var(--pink) 25%,#ff7eb600 70%);animation:none}
+@keyframes tw{50%{transform:scale(1.35);opacity:.7}}
+#card{position:fixed;z-index:10;left:50%;bottom:calc(8% + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);width:min(88vw,460px);padding:20px 22px;border-radius:22px;background:#ffffff1c;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid #ffffff40;opacity:0;transition:.5s;text-align:center;font-size:clamp(17px,4.6vw,22px);line-height:1.8;pointer-events:none}
+#card.on{opacity:1;transform:translateX(-50%)}
+#count{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;z-index:6;opacity:.8;font-size:15px}
+.flame{transform-origin:50% 100%;animation:fl .25s infinite alternate}
+@keyframes fl{to{transform:scale(1.12,.92) rotate(2deg)}}
+.out .flame{display:none}
+#smoke{opacity:0}
+.out #smoke{animation:sm 2.5s forwards}
+@keyframes sm{from{opacity:.8;transform:translateY(0)}to{opacity:0;transform:translateY(-70px)}}
+#final{opacity:0;transition:1.2s;height:0;overflow:hidden}
+.out~#final,#final.on{opacity:1;height:auto}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<canvas id="fx"></canvas>
+
+<section class="scene on" id="s1">
+  <p class="hint">في سما كبيرة أوي… ✨</p>
+  <h1>فيه نجمة اسمها منون</h1>
+  <p>والنهارده يومها. تعالي ننوّرلها السما.</p>
+  <button id="go">اضغطي هنا</button>
+</section>
+
+<div id="count"></div>
+<div id="map" style="display:none"><svg id="lines"></svg></div>
+<div id="card"></div>
+
+<section class="scene" id="s3">
+  <p class="hint" id="wishTxt">اتمني أمنية في سرك… وبعدين اطفي الشمعة</p>
+  <svg id="cake" viewBox="0 0 240 230" width="min(78vw,320px)">
+    <g id="cg">
+      <ellipse cx="120" cy="215" rx="100" ry="10" fill="#00000055"/>
+      <rect x="30" y="150" width="180" height="62" rx="14" fill="#ff7eb6"/>
+      <rect x="55" y="105" width="130" height="50" rx="12" fill="#ffd86b"/>
+      <path d="M30 160q15 18 30 0t30 0 30 0 30 0 30 0 30 0v-12H30z" fill="#fff4fb"/>
+      <path d="M55 113q11 14 22 0t22 0 22 0 22 0 22 0v-9H55z" fill="#fff4fb"/>
+      <circle cx="75" cy="185" r="5" fill="#ffd86b"/><circle cx="120" cy="190" r="5" fill="#ffd86b"/><circle cx="165" cy="185" r="5" fill="#ffd86b"/>
+      <rect x="116" y="68" width="8" height="38" rx="3" fill="#7fdcff"/>
+      <g class="flame"><path d="M120 34c14 14 10 28 0 32-10-4-14-18 0-32z" fill="#ff9d2e"/><path d="M120 46c7 8 5 15 0 17-5-2-7-9 0-17z" fill="#fff2a8"/></g>
+      <path id="smoke" d="M120 60q-8-14 0-26t0-22" stroke="#ffffff99" stroke-width="3" fill="none"/>
+    </g>
+  </svg>
+  <button id="blow">إطفي الشمعة 🎂</button>
+  <div id="final">
+    <h1>كل سنة وإنتي طيبة يا منون 💖</h1>
+    <p>ربنا يحقق كل أمنياتك، وتفضلي دايمًا النجمة اللي بتنوّر الدنيا حواليها.</p>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+/* sky */
+const sky=$('sky'),sc=sky.getContext('2d');let W,H,stars=[];
+function size(){W=sky.width=fx.width=innerWidth;H=sky.height=fx.height=innerHeight;stars=Array.from({length:130},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.5+.3,p:Math.random()*6}))}
+const fx=$('fx'),fc=fx.getContext('2d');size();addEventListener('resize',size);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=(e.clientX/W-.5)*20;my=(e.clientY/H-.5)*20});
+(function loop(t){sc.clearRect(0,0,W,H);stars.forEach(s=>{sc.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));sc.fillStyle='#fff';sc.beginPath();sc.arc(s.x+mx*s.r,s.y+my*s.r,s.r,0,7);sc.fill()});
+ if(Math.random()<.004)shoot();drawShoot();requestAnimationFrame(loop)})(0);
+let sh=null;function shoot(){sh={x:Math.random()*W,y:Math.random()*H*.4,l:0}}
+function drawShoot(){if(!sh)return;sh.x+=9;sh.y+=4;sh.l++;sc.globalAlpha=1-sh.l/40;sc.strokeStyle='#ffd86b';sc.lineWidth=2;sc.beginPath();sc.moveTo(sh.x,sh.y);sc.lineTo(sh.x-60,sh.y-27);sc.stroke();if(sh.l>40)sh=null}
+/* confetti */
+let parts=[];function boom(x,y,n=140){const c=['#ffd86b','#ff7eb6','#7fdcff','#fff4fb','#b69cff'];for(let i=0;i<n;i++){const a=Math.random()*7,v=Math.random()*9+3;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-4,c:c[i%5],s:Math.random()*7+3,l:90+Math.random()*50})}}
+(function conf(){fc.clearRect(0,0,W,H);parts=parts.filter(p=>p.l>0);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.18;p.vx*=.99;p.l--;fc.globalAlpha=Math.min(1,p.l/30);fc.fillStyle=p.c;fc.fillRect(p.x,p.y,p.s,p.s*.6)});requestAnimationFrame(conf)})();
+/* story */
+const msgs=['إنتي النجمة اللي بتنوّر أي مكان تدخليه ✨','ضحكتك لوحدها كفاية تظبّط أي يوم تقيل 😄','حظي إني عرفتك، وحظ كل اللي حواليكي 💫','بتمنالك سنة كلها حاجات حلوة وإنتي تستاهليها 🌸','ومهما كبرتي، هتفضلي أحلى منون 💖'];
+const pos=[[22,24],[74,20],[48,44],[26,66],[74,62]];
+let n=0;
+$('go').onclick=()=>{$('s1').classList.remove('on');$('map').style.display='block';$('count').textContent='نوّري النجوم واحدة واحدة (0/5)';
+ pos.forEach((p,i)=>{const b=document.createElement('button');b.className='star';b.style.cssText=`left:${p[0]}%;top:${p[1]}%;animation-delay:${i*.4}s`;b.textContent='نجمة';b.setAttribute('aria-label','نجمة '+(i+1));
+  b.onclick=()=>tap(b,i);$('map').appendChild(b)});boom(W/2,H/2,60)};
+function tap(b,i){if(b.classList.contains('done'))return;b.classList.add('done');n++;
+ const r=b.getBoundingClientRect();boom(r.left+r.width/2,r.top+r.height/2,40);
+ if(i>0){const a=pos[i-1],c=pos[i],l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',a[0]+'%');l.setAttribute('y1',a[1]+'%');l.setAttribute('x2',c[0]+'%');l.setAttribute('y2',c[1]+'%');$('lines').appendChild(l)}
+ const card=$('card');card.classList.remove('on');setTimeout(()=>{card.textContent=msgs[i];card.classList.add('on')},200);
+ $('count').textContent='نوّري النجوم واحدة واحدة ('+n+'/5)';
+ if(n==5)setTimeout(()=>{$('card').classList.remove('on');$('map').style.display='none';$('count').textContent='';$('s3').classList.add('on')},3200)}
+$('blow').onclick=()=>{$('cg').parentNode.classList.add('out');$('blow').style.display='none';$('wishTxt').style.display='none';
+ setTimeout(()=>{$('final').classList.add('on');[.25,.5,.75].forEach((f,k)=>setTimeout(()=>boom(W*f,H*.35,120),k*350))},700);
+ setInterval(()=>boom(Math.random()*W,Math.random()*H*.5,50),2200)};
+</script>
+</body>
+</html>
